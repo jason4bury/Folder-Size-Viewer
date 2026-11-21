@@ -1,0 +1,21 @@
+{
+  "AppName": "Folder Size Viewer",
+  "EntryScript": "src\\Folder-Size-Viewer.ps1",
+  "Icon": "assets\\Folder-Size-Viewer.ico",
+  "Side": "Home",
+  "Description": "PowerShell/WPF tool for seeing what takes up space on each drive",
+  "RequireAdmin": false,
+  "Release": {
+    "Files": {
+      "Folder-Size-Viewer.ps1": "src\\Folder-Size-Viewer.ps1",
+      "New-FolderSizeViewerShortcut.ps1": "src\\New-FolderSizeViewerShortcut.ps1",
+      "Folder Size Viewer.cmd": "release\\Folder Size Viewer.cmd",
+      "assets\\Folder-Size-Viewer.ico": "assets\\Folder-Size-Viewer.ico",
+      "assets\\Folder-Size-Viewer.png": "assets\\Folder-Size-Viewer.png",
+      "README.md": "README.md",
+      "CHANGELOG.md": "CHANGELOG.md",
+      "LICENSE": "LICENSE"
+    },
+    "Shortcut": "New-FolderSizeViewerShortcut.ps1"
+  }
+}

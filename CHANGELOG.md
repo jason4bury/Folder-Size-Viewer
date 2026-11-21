@@ -1,0 +1,20 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), with versions numbered
+`<major>.<minor>` and a two-digit minor (v1.00, v1.01 ... v1.10) to match the release folder names.
+
+## [Unreleased]
+
+## [1.00] - 2026-11-21
+First release.
+
+### Added
+- **Drives and NAS shares** in one list with their free space, or any folder with Choose folder...
+- **Map of the space** (a treemap): each folder is a block sized by what it holds, with big folders
+  showing their own folders inside. Click to go in, Up or Backspace to come back.
+- **List beside the map**, biggest first, with size, share and a bar; double-click to go in; Open in
+  Explorer.
+- Background scan with Stop; folder links and junctions are not followed; folders that can't be read
+  are left out and counted.
+- Light, Dark and Auto looks, Help and an About box. Listed in the Home Launcher's Utilities tab.
