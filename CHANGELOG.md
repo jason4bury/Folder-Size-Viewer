@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.03] - 2026-12-26
+
+### Fixed
+- If a drive can't be read while the drive list is filled in, the app now writes a line about it in its log instead of saying nothing, so a problem is easier to track down. The drive is still left out of the list as before.
+
 ## [1.02] - 2026-12-13
 
 ### Changed

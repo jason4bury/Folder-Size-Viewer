@@ -26,7 +26,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Folder Size Viewer v<version>".
 $script:AppName     = 'Folder Size Viewer'
-$script:AppVersion  = '1.02'
+$script:AppVersion  = '1.03'
 $script:Description = 'PowerShell/WPF tool for seeing what takes up space on each drive'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Folder-Size-Viewer'
@@ -276,7 +276,7 @@ function Test-DarkLook {
         'Dark' { return $true }
         'System' {
             try { return ([int](Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' -Name AppsUseLightTheme -ErrorAction Stop).AppsUseLightTheme -eq 0) }
-            catch { return $false }
+            catch { return $false }  # no Windows look setting saved: use the light look
         }
         default { return $false }
     }
@@ -794,7 +794,7 @@ function Update-Drives {
             $vol = if ($d.VolumeLabel) { "  $($d.VolumeLabel)" } else { '' }
             $kind = if ($d.DriveType -eq 'Network') { '  (NAS)' } else { '' }
             $label = "$label$vol$kind  ·  $(Format-Size $d.AvailableFreeSpace) free of $(Format-Size $d.TotalSize)"
-        } catch { continue }
+        } catch { Write-AppLog "Couldn't read drive $($label): $($_.Exception.Message)"; continue }
         $item = New-Object Windows.Controls.ComboBoxItem
         $item.Content = $label; $item.Tag = $d.RootDirectory.FullName
         [void]$cmb.Items.Add($item)
