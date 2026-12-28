@@ -26,7 +26,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Folder Size Viewer v<version>".
 $script:AppName     = 'Folder Size Viewer'
-$script:AppVersion  = '1.05'
+$script:AppVersion  = '1.06'
 $script:Description = 'PowerShell/WPF tool for seeing what takes up space on each drive'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Folder-Size-Viewer'
@@ -635,6 +635,8 @@ Folder links (junctions) are not followed, so nothing is counted twice.
 === More
 ## Look
 The Look button switches between Light, Dark and the same as Windows, from the next start.
+## Opening Help
+Press F1 (or the Help button) to open this Help.
 '@
 
 function Show-Help {
@@ -778,7 +780,7 @@ STYLES
         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
           <Button x:Name="BtnExplorer" Content="Open in Explorer" IsEnabled="False"/>
           <Button x:Name="BtnLook"/>
-          <Button x:Name="BtnHelp" Content="Help"/>
+          <Button x:Name="BtnHelp" Content="Help" ToolTip="Help (F1)"/>
           <Button x:Name="BtnAbout" Content="About" Margin="0"/>
         </StackPanel>
         <TextBlock x:Name="TxtStatus" VerticalAlignment="Center" HorizontalAlignment="Left" TextAlignment="Left" TextWrapping="Wrap" LineHeight="20" Foreground="{Soft}" Margin="0,0,16,0"/>
@@ -1060,6 +1062,7 @@ try {
         Set-Status 'Look saved. It is used the next time the app starts.'
     })
     $ui.BtnHelp.Add_Click({ Show-Help })
+    $window.Add_PreviewKeyDown({ param($s, $e) if ($e.Key -eq 'F1') { $e.Handled = $true; Show-Help } })
     $ui.BtnAbout.Add_Click({ Show-About -Owner $window })
     $ui.BtnScan.Add_Click({ Invoke-Safely { Start-Scan ([string]$ui.CmbDrive.SelectedItem.Tag) } })
     $ui.BtnFolder.Add_Click({
