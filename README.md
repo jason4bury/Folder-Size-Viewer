@@ -6,7 +6,7 @@
 
 See what's taking up space on each drive and the NAS, as a map you can click into.
 
-![Version](https://img.shields.io/badge/version-v1.06-blue) ![Platform](https://img.shields.io/badge/platform-Windows-0078D6) ![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE) ![Licence](https://img.shields.io/badge/licence-MIT-green) ![Last commit](https://img.shields.io/github/last-commit/jason4bury/Folder-Size-Viewer)
+![Version](https://img.shields.io/badge/version-v1.07-blue) ![Platform](https://img.shields.io/badge/platform-Windows-0078D6) ![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE) ![Licence](https://img.shields.io/badge/licence-MIT-green) ![Last commit](https://img.shields.io/github/last-commit/jason4bury/Folder-Size-Viewer)
 
 
 ## ✨ Features
@@ -30,7 +30,7 @@ Folder Size Viewer is a PowerShell/WPF tool that shows what is taking up space o
 
 ## 📦 Installation
 
-1. Download `Folder-Size-Viewer-v1.06.zip` from the [latest release](../../releases/latest) and unzip it wherever you like to keep it.
+1. Download `Folder-Size-Viewer-v1.07.zip` from the [latest release](../../releases/latest) and unzip it wherever you like to keep it.
 2. Double-click **Folder Size Viewer.cmd** in the unzipped folder. It makes a **Folder Size Viewer** shortcut there and in the Start menu, and starts the tool. From then on, use the shortcut, the Start menu or a pinned taskbar button.
 
 Nothing is installed and no Windows settings are changed. The shortcut runs the script with PowerShell's execution policy bypassed for that run only.
@@ -50,6 +50,8 @@ Double-click **Build.cmd** in the repo folder. It reads `build.json`, checks eve
 1. Start Folder Size Viewer (the shortcut, the Start menu, or **Folder Size Viewer.cmd**).
 2. Pick a drive in the list (or **Choose folder...**) and press **Scan**. A whole drive takes a minute or two; the NAS longer.
 3. Click the biggest blocks to see where the space goes. **Up** goes back; **Open in Explorer** opens the folder to tidy it up.
+
+To open it straight on one folder (from another launcher or a shortcut of your own), start `Folder-Size-Viewer.ps1` with `-Path "<folder>"`: it picks that folder and scans it. If the folder's drive isn't plugged in, it says so and you can pick another.
 
 ## ⚙️ Configuration
 

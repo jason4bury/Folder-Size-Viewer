@@ -21,12 +21,16 @@
 
 #Requires -Version 5.1
 
+# -Path <folder> opens the app straight on that folder and scans it
+# (After Hours' "Clips folder sizes" tile uses it).
+param([string]$Path)
+
 $ErrorActionPreference = 'Stop'
 
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Folder Size Viewer v<version>".
 $script:AppName     = 'Folder Size Viewer'
-$script:AppVersion  = '1.06'
+$script:AppVersion  = '1.07'
 $script:Description = 'PowerShell/WPF tool for seeing what takes up space on each drive'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Folder-Size-Viewer'
@@ -41,7 +45,8 @@ $script:AppId       = 'jason4bury.Folder-Size-Viewer'   # taskbar ID; the shortc
 # WPF needs an STA thread. Started any other way, restart in Windows PowerShell with -STA.
 if ([Threading.Thread]::CurrentThread.GetApartmentState() -ne 'STA') {
     $ps = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
-    Start-Process -FilePath $ps -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-STA', '-WindowStyle', 'Hidden', '-File', "`"$PSCommandPath`"")
+    Start-Process -FilePath $ps -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-STA', '-WindowStyle', 'Hidden', '-File', "`"$PSCommandPath`"") +
+        $(if ($Path) { @('-Path', "`"$Path`"") } else { @() })
     return
 }
 
@@ -67,6 +72,7 @@ function Get-DataDir {
     if (@('Source', 'Builds') -contains (Split-Path -Leaf $up)) { return (Join-Path (Split-Path -Parent $up) 'Data') }
     return (Join-Path $script:ProgramDir 'Data')   # an unpacked release zip somewhere else
 }
+$script:StartPath    = if ($Path) { $Path.Trim().Trim('"') } else { '' }
 $script:DataDir      = Get-DataDir
 $script:SettingsPath = Join-Path $script:DataDir 'settings.json'
 $script:LogPath      = Join-Path $script:DataDir "$($script:AppName).log"
@@ -1006,6 +1012,26 @@ function Start-Scan([string]$Path) {
     Write-AppLog "Scan started: $Path"
 }
 
+function Open-StartFolder {
+    <# Started with -Path: pick that folder and scan it, or say why not (a drive that isn't plugged in). #>
+    if (-not $script:StartPath) { return }
+    $p = $script:StartPath
+    if (-not (Test-Path -LiteralPath $p -PathType Container)) {
+        Set-Status "Can't find $p" 'Warn'
+        [void](Show-AppMessage "Can't find $p.`n`nIf it's on a drive that isn't plugged in or switched on, connect it and try again. You can still pick another drive or folder." -Title 'Folder not found')
+        return
+    }
+    $cmb = $script:UI.CmbDrive
+    $item = @($cmb.Items | Where-Object { $_.Tag -eq $p }) | Select-Object -First 1
+    if (-not $item) {
+        $item = New-Object Windows.Controls.ComboBoxItem
+        $item.Content = $p; $item.Tag = $p
+        [void]$cmb.Items.Add($item)
+    }
+    $cmb.SelectedItem = $item
+    Start-Scan $p
+}
+
 function Update-Scan {
     if (-not $script:ScanStarted) { return }
     $now = [string][FsScan]::Now
@@ -1092,7 +1118,7 @@ try {
     $timer = New-Object Windows.Threading.DispatcherTimer
     $timer.Interval = [TimeSpan]::FromMilliseconds(250)
     $timer.Add_Tick({ try { Update-Scan } catch { Write-AppLog "Update: $($_.Exception.Message)" } })
-    $window.Add_ContentRendered({ Invoke-Safely { Set-Status 'Looking for your drives...'; Update-Drives; Set-Status 'Pick a drive or folder and press Scan.'; $timer.Start() } })
+    $window.Add_ContentRendered({ Invoke-Safely { Set-Status 'Looking for your drives...'; Update-Drives; Set-Status 'Pick a drive or folder and press Scan.'; $timer.Start(); Open-StartFolder } })
     $window.Add_Closing({ [FsScan]::Cancel = $true })
     $window.Add_Closed({ $timer.Stop() })
     Write-AppLog "Started v$script:AppVersion from $script:ProgramDir"

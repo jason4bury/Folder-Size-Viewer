@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.07] - 2027-01-01
+
+### Added
+- Open it straight on a folder: start `Folder-Size-Viewer.ps1` with `-Path "<folder>"` and it picks that folder and scans it. After Hours' **Clips folder sizes** tile uses this. If the folder isn't there (a drive that isn't plugged in), it says so.
+
 ## [1.06] - 2026-12-28
 
 ### Added
